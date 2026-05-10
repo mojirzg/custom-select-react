@@ -1,0 +1,120 @@
+.multiSelect__container {
+  border: 2px solid #377dff;
+  border-radius: 16px;
+  background-color: white;
+  max-width: 400px;
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  &:hover,
+  &:active,
+  &:focus-visible,
+  &:focus {
+    box-shadow: 0 0 2px 3px rgb(55 125 255 / 41%);
+  }
+
+  input {
+    padding: 16px;
+    border: none;
+    width: 100%;
+    min-width: 300px;
+    background: transparent;
+
+    &:active,
+    &:focus-visible {
+      border: none;
+      outline: none;
+    }
+  }
+}
+
+.multiSelect__container-active {
+  box-shadow: 0 0 2px 3px rgb(55 125 255 / 41%);
+}
+
+.multiSelect__icon {
+  transition: all 100ms ease;
+  color: #515050;
+  cursor: pointer;
+  padding: 16px;
+}
+.multiSelect__icon-open {
+  transform: rotate(-180deg);
+}
+
+.multiSelect__dropdown__container {
+  position: absolute;
+  bottom: 100%;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 0;
+  overflow: hidden;
+  background: white;
+  margin-top: 12px;
+  border-radius: 12px;
+  box-shadow: 0 8px 4px #0000001a;
+  transition: all 100ms ease;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+}
+
+.multiSelect__dropdown__container-open {
+  max-height: fit-content;
+  overflow-y: auto;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.multiSelect__dropdown__wrapper {
+  max-height: 300px;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.multiSelect__dropdown__item {
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 8px;
+  display: flex;
+  min-height: 24px;
+
+  p {
+    flex: 1;
+  }
+
+  &:hover {
+    background: rgb(55 125 255 / 8%);
+  }
+}
+.multiSelect__dropdown__item-selected {
+  background: rgb(55 125 255 / 12%);
+  p {
+    color: rgb(55 125 255);
+  }
+}
+
+.multiSelect__dropdown__item__icon {
+  display: none;
+  color: rgb(55 125 255);
+}
+
+.multiSelect__dropdown__item__icon-selected {
+  display: block;
+}
+
+.multiSelect__add__caption {
+  font-size: 11;
+  opacity: 0.5;
+  display: none;
+}
+
+.multiSelect__add__caption-visible {
+  display: block;
+}
